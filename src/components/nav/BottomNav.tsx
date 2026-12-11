@@ -46,6 +46,7 @@ export function BottomNav({ active }: BottomNavProps) {
               key={key}
               href={href}
               prefetch={true}
+              onPointerDown={() => setOptimisticTab(key)}
               onClick={() => setOptimisticTab(key)}
               aria-current={isActive ? "page" : undefined}
               className={`flex h-full flex-col items-center justify-center gap-1 transition-colors duration-100 active:scale-[0.96] ${

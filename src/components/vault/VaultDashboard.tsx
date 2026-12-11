@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,8 +18,19 @@ import {
   undoDepositAction,
 } from "@/app/actions/goals";
 import { ProductThumbnail } from "@/components/goals/ProductThumbnail";
-import { InstallPrompt } from "@/components/pwa/InstallPrompt";
-import { CustomDepositSheet } from "@/components/vault/CustomDepositSheet";
+
+const InstallPrompt = dynamic(
+  () =>
+    import("@/components/pwa/InstallPrompt").then((m) => m.InstallPrompt),
+  { ssr: false }
+);
+const CustomDepositSheet = dynamic(
+  () =>
+    import("@/components/vault/CustomDepositSheet").then(
+      (m) => m.CustomDepositSheet
+    ),
+  { ssr: false }
+);
 import {
   buildGoogleCalendarUrl,
   downloadReminderIcs,
